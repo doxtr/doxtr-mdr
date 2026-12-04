@@ -1,0 +1,109 @@
+<div class="mdr-list-wrapper"
+     data-mdr-list="true"
+     data-mdr-default-view="{{ view_mode }}"
+     data-mdr-searchable="{{ 'true' if searchable else 'false' }}">
+  {% if searchable %}
+  <div class="mdr-list-toolbar">
+    <input type="search" class="mdr-search-input" placeholder="Search decisions..." aria-label="Search decisions" />
+    <select class="mdr-filter-status" aria-label="Filter by status">
+      <option value="">All statuses</option>
+      {% for st in status_options %}
+      <option value="{{ st }}">{{ st }}</option>
+      {% endfor %}
+    </select>
+    <select class="mdr-filter-impact" aria-label="Filter by impact">
+      <option value="">All impacts</option>
+      {% for imp in impact_options %}
+      <option value="{{ imp }}">{{ imp }}</option>
+      {% endfor %}
+    </select>
+    <div class="mdr-view-switch" role="group" aria-label="View mode">
+      <button type="button" class="mdr-btn-view {{ 'is-active' if view_mode == 'table' else '' }}" data-view="table">Table</button>
+      <button type="button" class="mdr-btn-view {{ 'is-active' if view_mode == 'cards' else '' }}" data-view="cards">Cards</button>
+    </div>
+    {% if csv_href %}
+    <a class="mdr-btn-export" href="{{ csv_href }}" download="mdr-decisions.csv">CSV</a>
+    {% endif %}
+    <span class="mdr-list-count">{{ rows | length }} decisions</span>
+  </div>
+  {% endif %}
+
+  <div class="mdr-view-panel mdr-panel-table" {% if view_mode != 'table' %}hidden{% endif %}>
+    <div class="mdr-table-scroll">
+      <table class="mdr-table docutils align-default">
+        <thead>
+          <tr>
+            {% for col in columns %}
+            <th class="mdr-th-sortable" data-sort-col="{{ col.key }}">{{ col.label }}</th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+          <tr class="mdr-row mdr-status-{{ row.status }} mdr-impact-{{ row.impact }}"
+              data-status="{{ row.status }}"
+              data-impact="{{ row.impact }}"
+              data-search="{{ row.search_blob }}"
+              data-sort-id="{{ row.id }}"
+              data-sort-title="{{ row.title }}"
+              data-sort-status="{{ row.status_rank }}"
+              data-sort-impact="{{ row.impact_rank }}"
+              data-sort-scope="{{ row.scope or '' }}"
+              data-sort-decided_on="{{ row.decided_on or '' }}"
+              data-sort-revisit_on="{{ row.revisit_on or '' }}">
+            {% for cell in row.cells %}
+            <td class="mdr-col-{{ cell.key }}">
+              {% if cell.href %}
+              <a class="mdr-link" href="{{ cell.href }}">{{ cell.text }}</a>
+              {% elif cell.badge_kind %}
+              <span class="mdr-badge mdr-{{ cell.badge_kind }}-{{ cell.raw }}">{{ cell.text }}</span>
+              {% elif cell.tags %}
+              <span class="mdr-tags">{% for t in cell.tags %}<span class="mdr-tag">{{ t }}</span>{% endfor %}</span>
+              {% else %}
+              {{ cell.text }}
+              {% endif %}
+            </td>
+            {% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="mdr-view-panel mdr-panel-cards" {% if view_mode != 'cards' %}hidden{% endif %}>
+    <div class="mdr-cards-grid">
+      {% for row in rows %}
+      <article class="mdr-card mdr-status-{{ row.status }} mdr-impact-{{ row.impact }}"
+               data-status="{{ row.status }}"
+               data-impact="{{ row.impact }}"
+               data-search="{{ row.search_blob }}">
+        <header class="mdr-card-header">
+          <span class="mdr-card-id">
+            {% if row.href %}<a href="{{ row.href }}">{{ row.id }}</a>{% else %}{{ row.id }}{% endif %}
+          </span>
+          <span class="mdr-card-badges">
+            <span class="mdr-badge mdr-status-{{ row.status }}">{{ row.status }}</span>
+            <span class="mdr-badge mdr-impact-{{ row.impact }}">{{ row.impact }}</span>
+          </span>
+        </header>
+        <h4 class="mdr-card-title">
+          {% if row.href %}<a href="{{ row.href }}">{{ row.title }}</a>{% else %}{{ row.title }}{% endif %}
+        </h4>
+        <div class="mdr-card-meta">
+          {% if row.scope %}<span class="mdr-meta-item"><strong>Scope:</strong> {{ row.scope }}</span>{% endif %}
+          {% if row.decided_on %}<span class="mdr-meta-item"><strong>Decided:</strong> {{ row.decided_on }}</span>{% endif %}
+          {% if row.deciders %}<span class="mdr-meta-item"><strong>Deciders:</strong> {{ row.deciders | join(', ') }}</span>{% endif %}
+          {% if row.revisit_on %}<span class="mdr-meta-item"><strong>Revisit:</strong> {{ row.revisit_on }}</span>{% endif %}
+        </div>
+        {% if row.rationale %}
+        <p class="mdr-card-rationale">{{ row.rationale }}</p>
+        {% endif %}
+        {% if row.tags %}
+        <div class="mdr-tags">{% for t in row.tags %}<span class="mdr-tag">{{ t }}</span>{% endfor %}</div>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</div>

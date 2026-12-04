@@ -1,0 +1,119 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "doxtr-mdr"
+dynamic = ["version"]
+description = "Micro Decision Records for Sphinx, CLI, TUI, and Web"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "Jens Frey", email = "jens.frey@coffeecrew.org" }
+]
+keywords = ["sphinx", "documentation", "decisions", "adr", "mdr", "architecture"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Environment :: Plugins",
+    "Environment :: Web Environment",
+    "Framework :: Sphinx :: Extension",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Documentation :: Sphinx",
+    "Topic :: Software Development :: Documentation",
+]
+dependencies = [
+    "sphinx>=7.0",
+]
+
+[project.optional-dependencies]
+cli = [
+    "click>=8.0",
+    "rich>=13.0",
+    "tomli>=2.0;python_version<'3.11'",
+    "tomli-w>=1.0",
+]
+templates = [
+    "jinja2>=3.0",
+]
+tui = [
+    "textual>=0.60",
+]
+xlink = [
+    "doxtr-xlink>=2.0",
+]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "ruff==0.16.9",
+    "mypy>=1.0",
+    "jinja2>=3.0",
+]
+all = [
+    "doxtr-mdr[cli,templates,tui,xlink,dev]",
+]
+
+[project.scripts]
+mdr = "doxtr_mdr.cli.main:main"
+
+[project.urls]
+Homepage = "https://github.com/doxtr/doxtr-mdr"
+Repository = "https://github.com/doxtr/doxtr-mdr"
+Issues = "https://github.com/doxtr/doxtr-mdr/issues"
+
+[tool.hatch.version]
+path = "src/doxtr_mdr/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/doxtr_mdr"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/tests",
+    "/scripts",
+    "/README.md",
+    "/LICENSE",
+]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "C4", "T10", "ISC"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/doxtr_mdr/cli/main.py" = ["E402"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_return_any = true
+warn_unused_ignores = true
+
+[[tool.mypy.overrides]]
+module = [
+    "docutils.*",
+    "tomli",
+    "doxtr_xlink.*",
+    "doxtr_theme_core.*",
+    "doxtr_pdf_theme_core.*",
+    "sphinxcontrib.confluencebuilder.*",
+]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short --cov=doxtr_mdr --cov-report=term-missing --cov-fail-under=80"

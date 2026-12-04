@@ -1,0 +1,87 @@
+/* mdr.css - EPUB3-safe stylesheet for doxtr-mdr */
+
+.mdr-decision-anchor {
+  margin: 1em 0;
+}
+
+.mdr-card {
+  background-color: var(--dd-surface, #f8fafc);
+  color: var(--dd-text, #0f172a);
+  border: 1px solid var(--dd-border, #cbd5e1);
+  border-left: 3px solid var(--dd-primary, #0a58ca);
+  padding: 0.6em 0.8em;
+  margin: 0.75em 0;
+  page-break-inside: avoid;
+}
+
+.mdr-card.mdr-status-accepted { border-left-color: var(--dd-success, #157347); }
+.mdr-card.mdr-status-proposed { border-left-color: var(--dd-info, #0a58ca); }
+.mdr-card.mdr-status-superseded { border-left-color: var(--dd-warning, #b45309); }
+.mdr-card.mdr-status-deprecated { border-left-color: var(--dd-secondary, #59636e); }
+.mdr-card.mdr-status-rejected { border-left-color: var(--dd-danger, #c82333); }
+
+.mdr-card-header {
+  font-weight: bold;
+  border-bottom: 1px solid var(--dd-border, #cbd5e1);
+  padding-bottom: 0.25em;
+  margin-bottom: 0.4em;
+}
+
+.mdr-card-id {
+  font-family: monospace;
+  font-size: 0.85em;
+  color: var(--dd-text-muted, #475569);
+}
+
+.mdr-badge {
+  font-size: 0.75em;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 0.1em 0.35em;
+  border: 1px solid var(--dd-border, #cbd5e1);
+}
+
+.mdr-card-meta {
+  font-size: 0.85em;
+  color: var(--dd-text-muted, #475569);
+  margin-bottom: 0.4em;
+}
+
+.mdr-tag {
+  background-color: var(--dd-surface-alt, #eef2f7);
+  color: var(--dd-text, #0f172a);
+  padding: 0.1em 0.3em;
+  font-size: 0.8em;
+  margin-right: 0.25em;
+}
+
+table.mdr-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75em 0;
+}
+
+table.mdr-table th,
+table.mdr-table td {
+  border: 1px solid var(--dd-border, #cbd5e1);
+  padding: 0.35em 0.5em;
+  text-align: left;
+}
+
+@media (prefers-color-scheme: dark) {
+  .mdr-card {
+    background-color: var(--dd-surface, #1a202c);
+    color: var(--dd-text, #f1f5f9);
+    border-color: var(--dd-border, #364154);
+  }
+  .mdr-tag {
+    background-color: var(--dd-surface-alt, #252e3f);
+    color: var(--dd-text, #f1f5f9);
+  }
+}
+
+body.doxtr-scheme-dark .mdr-card {
+  background-color: var(--dd-surface, #1a202c);
+  color: var(--dd-text, #f1f5f9);
+  border-color: var(--dd-border, #364154);
+}

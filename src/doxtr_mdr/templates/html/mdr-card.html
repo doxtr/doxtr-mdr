@@ -1,0 +1,31 @@
+<div class="mdr-card mdr-card-inline mdr-status-{{ d.status }} mdr-impact-{{ d.impact }}">
+  <div class="mdr-card-header">
+    <span class="mdr-card-id">{{ d.id }}</span>
+    <span class="mdr-card-title-inline">{{ d.title }}</span>
+    <span class="mdr-card-badges">
+      <span class="mdr-badge mdr-status-{{ d.status }}">{{ d.status }}</span>
+      <span class="mdr-badge mdr-impact-{{ d.impact }}">{{ d.impact }}</span>
+    </span>
+  </div>
+  <div class="mdr-card-meta">
+    {% if d.decided_on %}<span class="mdr-meta-item"><strong>Decided:</strong> {{ d.decided_on }}</span>{% endif %}
+    {% if d.scope %}<span class="mdr-meta-item"><strong>Scope:</strong> {{ d.scope }}</span>{% endif %}
+    {% if d.deciders %}<span class="mdr-meta-item"><strong>Deciders:</strong> {{ d.deciders | join(', ') }}</span>{% endif %}
+    {% if d.revisit_on %}<span class="mdr-meta-item {% if is_revisit_due %}mdr-revisit-due{% endif %}"><strong>Revisit:</strong> {{ d.revisit_on }}</span>{% endif %}
+    {% if d.supersedes %}<span class="mdr-meta-item"><strong>Supersedes:</strong> {{ d.supersedes | join(', ') }}</span>{% endif %}
+    {% if d.superseded_by %}<span class="mdr-meta-item"><strong>Superseded by:</strong> {{ d.superseded_by | join(', ') }}</span>{% endif %}
+    {% if d.related %}<span class="mdr-meta-item"><strong>Related:</strong> {{ d.related | join(', ') }}</span>{% endif %}
+  </div>
+  {% if d.tags %}
+  <div class="mdr-tags">{% for t in d.tags %}<span class="mdr-tag">{{ t }}</span>{% endfor %}</div>
+  {% endif %}
+  {% if d.context %}<div class="mdr-section"><strong>Context:</strong> {{ d.context }}</div>{% endif %}
+  {% if d.rationale %}<div class="mdr-section"><strong>Rationale:</strong> {{ d.rationale }}</div>{% endif %}
+  {% if d.alternatives %}
+  <div class="mdr-section">
+    <strong>Alternatives considered:</strong>
+    <ul>{% for alt in d.alternatives %}<li>{{ alt }}</li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+  {% if d.consequences %}<div class="mdr-section"><strong>Consequences:</strong> {{ d.consequences }}</div>{% endif %}
+</div>

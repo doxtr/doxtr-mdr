@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-color-scheme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>doxtr-mdr — Micro Decision Records</title>
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <span class="brand-badge">MDR</span>
+        <div>
+          <h1 id="app-title">Micro Decision Records</h1>
+          <p id="app-subtitle" class="subtitle">Lightweight micro-decision capture &amp; governance</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="dropdown">
+          <button id="btn-export-menu" class="btn" type="button">Export ▾</button>
+          <div id="export-menu" class="dropdown-menu" hidden>
+            <a data-export="csv" href="#">CSV (.csv)</a>
+            <a data-export="markdown" data-style="table" href="#">Markdown Table (.md)</a>
+            <a data-export="markdown" data-style="cards" href="#">Markdown Cards (.md)</a>
+            <a data-export="markdown" data-style="adr" href="#">Markdown ADR (.md)</a>
+            <a data-export="json" href="#">JSON (.json)</a>
+            <a data-export="html" href="#">Standalone HTML (.html)</a>
+          </div>
+        </div>
+        <button id="btn-theme" class="btn" type="button" title="Toggle Light/Dark Mode">Theme</button>
+        <button id="btn-new" class="btn btn-primary" type="button">+ New Decision</button>
+      </div>
+    </header>
+
+    <section id="kpi-strip" class="kpi-strip" aria-label="Decision Summary"></section>
+
+    <section class="toolbar">
+      <div class="search-wrap">
+        <input id="search-input" type="search" placeholder="Search ID, title, rationale, tags, scope..." />
+        <label class="regex-toggle"><input id="regex-toggle" type="checkbox" /> Regex</label>
+      </div>
+      <div id="status-pills" class="status-pills" role="group" aria-label="Status Filter"></div>
+      <div class="filter-row">
+        <select id="impact-filter" aria-label="Filter by impact"><option value="">All Impacts</option></select>
+        <select id="scope-filter" aria-label="Filter by scope"><option value="">All Scopes</option></select>
+        <select id="tag-filter" aria-label="Filter by tag"><option value="">All Tags</option></select>
+        <label class="archived-toggle"><input id="archived-toggle" type="checkbox" /> Archived</label>
+        <select id="sort-field" aria-label="Sort field">
+          <option value="decided_on">Sort: Decided On</option>
+          <option value="id">Sort: ID</option>
+          <option value="title">Sort: Title</option>
+          <option value="status">Sort: Status</option>
+          <option value="impact">Sort: Impact</option>
+          <option value="scope">Sort: Scope</option>
+          <option value="revisit_on">Sort: Revisit On</option>
+        </select>
+        <button id="sort-dir" class="btn" type="button">Desc ↓</button>
+        <div class="view-switch">
+          <button id="view-table" class="btn" type="button">Table</button>
+          <button id="view-cards" class="btn" type="button">Cards</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="result-meta" class="result-meta"></div>
+    <main id="content-area"></main>
+  </div>
+
+  <!-- Detail Modal -->
+  <dialog id="detail-modal" class="modal">
+    <div class="modal-card">
+      <header class="modal-header">
+        <div>
+          <span id="detail-id" class="mono muted"></span>
+          <h2 id="detail-title"></h2>
+        </div>
+        <button class="btn icon-close" data-close="detail-modal" type="button">✕</button>
+      </header>
+      <div id="detail-body" class="modal-body"></div>
+      <footer id="detail-footer" class="modal-footer"></footer>
+    </div>
+  </dialog>
+
+  <!-- Create / Edit Modal -->
+  <dialog id="editor-modal" class="modal">
+    <form id="editor-form" class="modal-card">
+      <header class="modal-header">
+        <h2 id="editor-heading">New Micro Decision</h2>
+        <button class="btn icon-close" data-close="editor-modal" type="button">✕</button>
+      </header>
+      <div class="modal-body form-grid">
+        <label class="span-2">Title *<input id="f-title" required /></label>
+        <label>Status
+          <select id="f-status">
+            <option value="accepted">accepted</option>
+            <option value="proposed">proposed</option>
+            <option value="superseded">superseded</option>
+            <option value="deprecated">deprecated</option>
+            <option value="rejected">rejected</option>
+          </select>
+        </label>
+        <label>Impact
+          <select id="f-impact">
+            <option value="low">low</option>
+            <option value="medium" selected>medium</option>
+            <option value="high">high</option>
+            <option value="critical">critical</option>
+          </select>
+        </label>
+        <label>Scope<input id="f-scope" placeholder="e.g. architecture, api" /></label>
+        <label>Decided On<input id="f-decided-on" type="date" /></label>
+        <label>Deciders (comma-separated)<input id="f-deciders" placeholder="alice, bob" /></label>
+        <label>Tags (comma-separated)<input id="f-tags" placeholder="storage, sphinx" /></label>
+        <label>Revisit On<input id="f-revisit-on" type="date" /></label>
+        <label>Supersedes (IDs, comma-separated)<input id="f-supersedes" /></label>
+        <label class="span-2">Related (IDs, comma-separated)<input id="f-related" /></label>
+        <label class="span-2">Context<textarea id="f-context" rows="2"></textarea></label>
+        <label class="span-2">Rationale<textarea id="f-rationale" rows="3"></textarea></label>
+        <label class="span-2">Alternatives Considered (one per line)<textarea id="f-alternatives" rows="3"></textarea></label>
+        <label class="span-2">Consequences<textarea id="f-consequences" rows="2"></textarea></label>
+        <label class="span-2">Notes (Markdown / reST)<textarea id="f-body" rows="3"></textarea></label>
+      </div>
+      <div id="editor-error" class="form-error" hidden></div>
+      <footer class="modal-footer">
+        <button class="btn" data-close="editor-modal" type="button">Cancel</button>
+        <button class="btn btn-primary" type="submit">Save Decision</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

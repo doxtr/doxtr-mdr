@@ -1,0 +1,349 @@
+/* mdr.css - Default HTML theme for doxtr-mdr */
+/* Inherits doxtr-theme-core (--dd-*), PyData (--pst-color-*), or Furo (--color-*) tokens. */
+
+:root {
+  --mdr-radius: var(--doxtr-radius, 8px);
+  --mdr-radius-sm: var(--doxtr-radius-sm, 5px);
+  --mdr-font: var(--dd-font-sans, inherit);
+  --mdr-mono: var(--dd-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+
+  --mdr-bg: var(--dd-bg, var(--pst-color-background, var(--color-background-primary, #ffffff)));
+  --mdr-surface: var(--dd-surface, var(--pst-color-surface, var(--color-background-secondary, #f8fafc)));
+  --mdr-surface-alt: var(--dd-surface-alt, var(--pst-color-on-surface, var(--color-background-hover, #eef2f7)));
+  --mdr-border: var(--dd-border, var(--pst-color-border, var(--color-background-border, #cbd5e1)));
+  --mdr-text: var(--dd-text, var(--pst-color-text-base, var(--color-foreground-primary, #0f172a)));
+  --mdr-text-muted: var(--dd-text-muted, var(--pst-color-text-muted, var(--color-foreground-secondary, #475569)));
+  --mdr-link: var(--dd-link, var(--dd-primary, var(--pst-color-primary, #0a58ca)));
+  --mdr-primary: var(--dd-primary, var(--pst-color-primary, #0a58ca));
+
+  --mdr-status-accepted: var(--dd-success, #157347);
+  --mdr-status-proposed: var(--dd-info, #0a58ca);
+  --mdr-status-superseded: var(--dd-warning, #b45309);
+  --mdr-status-deprecated: var(--dd-secondary, #59636e);
+  --mdr-status-rejected: var(--dd-danger, #c82333);
+
+  --mdr-impact-low: var(--dd-secondary, #59636e);
+  --mdr-impact-medium: var(--dd-primary, #0a58ca);
+  --mdr-impact-high: var(--dd-warning, #b45309);
+  --mdr-impact-critical: var(--dd-danger, #c82333);
+
+  --mdr-tint-danger: var(--dd-tint-danger, #fdecea);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-color-scheme="light"]):not([data-theme="light"]):not([data-bs-theme="light"]):not(.light):not(:has(> head > meta[name="color-scheme"][content="light"]))) {
+    --mdr-bg: var(--dd-bg, var(--pst-color-background, var(--color-background-primary, #12161f)));
+    --mdr-surface: var(--dd-surface, var(--pst-color-surface, var(--color-background-secondary, #1a202c)));
+    --mdr-surface-alt: var(--dd-surface-alt, var(--pst-color-on-surface, var(--color-background-hover, #252e3f)));
+    --mdr-border: var(--dd-border, var(--pst-color-border, var(--color-background-border, #364154)));
+    --mdr-text: var(--dd-text, var(--pst-color-text-base, var(--color-foreground-primary, #f1f5f9)));
+    --mdr-text-muted: var(--dd-text-muted, var(--pst-color-text-muted, var(--color-foreground-secondary, #94a3b8)));
+    --mdr-link: var(--dd-link, var(--dd-primary, var(--pst-color-primary, #6ea8fe)));
+    --mdr-primary: var(--dd-primary, var(--pst-color-primary, #6ea8fe));
+
+    --mdr-status-accepted: var(--dd-success, #6dd094);
+    --mdr-status-proposed: var(--dd-info, #6ea8fe);
+    --mdr-status-superseded: var(--dd-warning, #ffb86c);
+    --mdr-status-deprecated: var(--dd-secondary, #94a3b8);
+    --mdr-status-rejected: var(--dd-danger, #ff6b6b);
+
+    --mdr-impact-low: var(--dd-secondary, #94a3b8);
+    --mdr-impact-medium: var(--dd-primary, #6ea8fe);
+    --mdr-impact-high: var(--dd-warning, #ffb86c);
+    --mdr-impact-critical: var(--dd-danger, #ff6b6b);
+
+    --mdr-tint-danger: var(--dd-tint-danger, #2d1f1f);
+  }
+}
+
+html[data-color-scheme="dark"],
+html[data-theme="dark"],
+html[data-bs-theme="dark"],
+html.dark,
+body[data-theme="dark"],
+body.dark,
+html:has(> head > meta[name="color-scheme"][content="dark"]) {
+  --mdr-bg: var(--dd-bg, var(--pst-color-background, var(--color-background-primary, #12161f)));
+  --mdr-surface: var(--dd-surface, var(--pst-color-surface, var(--color-background-secondary, #1a202c)));
+  --mdr-surface-alt: var(--dd-surface-alt, var(--pst-color-on-surface, var(--color-background-hover, #252e3f)));
+  --mdr-border: var(--dd-border, var(--pst-color-border, var(--color-background-border, #364154)));
+  --mdr-text: var(--dd-text, var(--pst-color-text-base, var(--color-foreground-primary, #f1f5f9)));
+  --mdr-text-muted: var(--dd-text-muted, var(--pst-color-text-muted, var(--color-foreground-secondary, #94a3b8)));
+  --mdr-link: var(--dd-link, var(--dd-primary, var(--pst-color-primary, #6ea8fe)));
+  --mdr-primary: var(--dd-primary, var(--pst-color-primary, #6ea8fe));
+
+  --mdr-status-accepted: var(--dd-success, #6dd094);
+  --mdr-status-proposed: var(--dd-info, #6ea8fe);
+  --mdr-status-superseded: var(--dd-warning, #ffb86c);
+  --mdr-status-deprecated: var(--dd-secondary, #94a3b8);
+  --mdr-status-rejected: var(--dd-danger, #ff6b6b);
+
+  --mdr-impact-low: var(--dd-secondary, #94a3b8);
+  --mdr-impact-medium: var(--dd-primary, #6ea8fe);
+  --mdr-impact-high: var(--dd-warning, #ffb86c);
+  --mdr-impact-critical: var(--dd-danger, #ff6b6b);
+
+  --mdr-tint-danger: var(--dd-tint-danger, #2d1f1f);
+}
+
+.mdr-decision-anchor {
+  margin: 1rem 0;
+}
+
+.mdr-card {
+  background: var(--mdr-surface);
+  color: var(--mdr-text);
+  border: 1px solid var(--mdr-border);
+  border-left: 4px solid var(--mdr-primary);
+  border-radius: var(--mdr-radius);
+  padding: 0.9rem 1.1rem;
+  font-family: var(--mdr-font);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.mdr-card.mdr-status-accepted { border-left-color: var(--mdr-status-accepted); }
+.mdr-card.mdr-status-proposed { border-left-color: var(--mdr-status-proposed); }
+.mdr-card.mdr-status-superseded { border-left-color: var(--mdr-status-superseded); }
+.mdr-card.mdr-status-deprecated { border-left-color: var(--mdr-status-deprecated); }
+.mdr-card.mdr-status-rejected { border-left-color: var(--mdr-status-rejected); }
+
+.mdr-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.45rem;
+  margin-bottom: 0.55rem;
+  border-bottom: 1px solid var(--mdr-border);
+}
+
+.mdr-card-id {
+  font-family: var(--mdr-mono);
+  font-size: 0.85em;
+  font-weight: 600;
+  color: var(--mdr-text-muted);
+}
+
+.mdr-card-title,
+.mdr-card-title-inline {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--mdr-text);
+}
+
+.mdr-card-title-inline {
+  flex: 1 1 auto;
+}
+
+.mdr-card-badges {
+  display: inline-flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.mdr-badge {
+  display: inline-block;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border: 1px solid currentColor;
+  background: var(--mdr-bg);
+}
+
+.mdr-badge.mdr-status-accepted { color: var(--mdr-status-accepted); }
+.mdr-badge.mdr-status-proposed { color: var(--mdr-status-proposed); }
+.mdr-badge.mdr-status-superseded { color: var(--mdr-status-superseded); }
+.mdr-badge.mdr-status-deprecated { color: var(--mdr-status-deprecated); }
+.mdr-badge.mdr-status-rejected { color: var(--mdr-status-rejected); }
+
+.mdr-badge.mdr-impact-low { color: var(--mdr-impact-low); }
+.mdr-badge.mdr-impact-medium { color: var(--mdr-impact-medium); }
+.mdr-badge.mdr-impact-high { color: var(--mdr-impact-high); }
+.mdr-badge.mdr-impact-critical { color: var(--mdr-impact-critical); }
+
+.mdr-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+  font-size: 0.85rem;
+  color: var(--mdr-text-muted);
+  margin-bottom: 0.45rem;
+}
+
+.mdr-revisit-due {
+  background: var(--mdr-tint-danger);
+  color: var(--mdr-status-rejected);
+  padding: 0.05rem 0.35rem;
+  border-radius: 4px;
+}
+
+.mdr-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0.3rem 0;
+}
+
+.mdr-tag {
+  background: var(--mdr-surface-alt);
+  color: var(--mdr-text-muted);
+  border: 1px solid var(--mdr-border);
+  border-radius: 4px;
+  padding: 0.08rem 0.42rem;
+  font-size: 0.76rem;
+  font-family: var(--mdr-mono);
+}
+
+.mdr-section {
+  margin-top: 0.45rem;
+  font-size: 0.92rem;
+}
+
+.mdr-body {
+  margin-top: 0.6rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--mdr-border);
+}
+
+/* List toolbar & interactive views */
+.mdr-list-wrapper {
+  margin: 1rem 0;
+}
+
+.mdr-list-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  margin-bottom: 0.75rem;
+  background: var(--mdr-surface);
+  border: 1px solid var(--mdr-border);
+  border-radius: var(--mdr-radius);
+}
+
+.mdr-list-toolbar input,
+.mdr-list-toolbar select,
+.mdr-list-toolbar button,
+.mdr-btn-export {
+  font: inherit;
+  font-size: 0.86rem;
+  padding: 0.32rem 0.6rem;
+  border-radius: var(--mdr-radius-sm);
+  border: 1px solid var(--mdr-border);
+  background: var(--mdr-bg);
+  color: var(--mdr-text);
+  text-decoration: none;
+}
+
+.mdr-search-input {
+  flex: 1 1 180px;
+}
+
+.mdr-view-switch {
+  display: inline-flex;
+  gap: 0.2rem;
+}
+
+.mdr-btn-view {
+  cursor: pointer;
+}
+
+.mdr-btn-view.is-active {
+  background: var(--mdr-primary);
+  color: var(--dd-on-primary, #ffffff);
+  border-color: var(--mdr-primary);
+}
+
+.mdr-list-count {
+  margin-left: auto;
+  font-size: 0.82rem;
+  color: var(--mdr-text-muted);
+}
+
+.mdr-table-scroll {
+  overflow-x: auto;
+}
+
+table.mdr-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--mdr-surface);
+  border: 1px solid var(--mdr-border);
+  border-radius: var(--mdr-radius);
+}
+
+table.mdr-table th,
+table.mdr-table td {
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--mdr-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+table.mdr-table thead th {
+  background: var(--mdr-surface-alt);
+  color: var(--mdr-text);
+  font-weight: 600;
+}
+
+th.mdr-th-sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+th.mdr-th-sortable::after {
+  content: " ⇅";
+  font-size: 0.75em;
+  color: var(--mdr-text-muted);
+}
+
+th.mdr-th-sortable.is-sorted-asc::after {
+  content: " ↑";
+  color: var(--mdr-primary);
+}
+
+th.mdr-th-sortable.is-sorted-desc::after {
+  content: " ↓";
+  color: var(--mdr-primary);
+}
+
+.mdr-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 0.9rem;
+}
+
+.mdr-card-rationale {
+  margin: 0.25rem 0;
+  font-size: 0.88rem;
+  color: var(--mdr-text);
+}
+
+.mdr-simple-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.mdr-list-item {
+  padding: 0.45rem 0.2rem;
+  border-bottom: 1px solid var(--mdr-border);
+}
+
+.mdr-summary-block {
+  margin: 1rem 0;
+}
+
+.mdr-chart {
+  margin: 0.6rem 0;
+  color: var(--mdr-text);
+}
+
+.mdr-view-panel[hidden] {
+  display: none;
+}

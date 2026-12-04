@@ -1,0 +1,139 @@
+% mdr.sty - LaTeX styling for doxtr-mdr Sphinx extension
+% Uses tcolorbox (skins, breakable) and xcolor without loading Font Awesome directly.
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mdr}[2026/12/03 Doxtr Micro Decision Records styling]
+
+\RequirePackage{tcolorbox}
+\RequirePackage{xcolor}
+\RequirePackage{hyperref}
+\RequirePackage{longtable}
+
+\tcbuselibrary{skins,breakable}
+
+% Semantic palette defaults (overridden by doxtr-pdf-theme-core when active)
+\definecolor{mdr@proposed}{HTML}{0A58CA}
+\definecolor{mdr@accepted}{HTML}{157347}
+\definecolor{mdr@superseded}{HTML}{B45309}
+\definecolor{mdr@deprecated}{HTML}{59636E}
+\definecolor{mdr@rejected}{HTML}{C82333}
+
+\definecolor{mdr@low}{HTML}{59636E}
+\definecolor{mdr@medium}{HTML}{0A58CA}
+\definecolor{mdr@high}{HTML}{B45309}
+\definecolor{mdr@critical}{HTML}{C82333}
+
+\definecolor{mdr@bg}{HTML}{F8FAFC}
+\definecolor{mdr@border}{HTML}{CBD5E1}
+\definecolor{mdr@titlebg}{HTML}{1E293B}
+\definecolor{mdr@titlefg}{HTML}{FFFFFF}
+\definecolor{mdr@text}{HTML}{0F172A}
+\definecolor{mdr@label}{HTML}{475569}
+
+\newtcolorbox{mdrbox}[1][]{
+  enhanced,
+  breakable,
+  colback=mdr@bg,
+  colframe=mdr@border,
+  coltext=mdr@text,
+  boxrule=0.5pt,
+  leftrule=3pt,
+  arc=2pt,
+  left=8pt,
+  right=8pt,
+  top=6pt,
+  bottom=6pt,
+  fonttitle=\bfseries,
+  colbacktitle=mdr@titlebg,
+  coltitle=mdr@titlefg,
+  title={#1},
+}
+
+\newtcolorbox{mdrboxproposed}[1][]{
+  enhanced, breakable,
+  colback=mdr@bg, colframe=mdr@proposed, coltext=mdr@text,
+  boxrule=0.5pt, leftrule=3pt, arc=2pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  fonttitle=\bfseries, colbacktitle=mdr@titlebg, coltitle=mdr@titlefg, title={#1},
+}
+
+\newtcolorbox{mdrboxaccepted}[1][]{
+  enhanced, breakable,
+  colback=mdr@bg, colframe=mdr@accepted, coltext=mdr@text,
+  boxrule=0.5pt, leftrule=3pt, arc=2pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  fonttitle=\bfseries, colbacktitle=mdr@titlebg, coltitle=mdr@titlefg, title={#1},
+}
+
+\newtcolorbox{mdrboxsuperseded}[1][]{
+  enhanced, breakable,
+  colback=mdr@bg, colframe=mdr@superseded, coltext=mdr@text,
+  boxrule=0.5pt, leftrule=3pt, arc=2pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  fonttitle=\bfseries, colbacktitle=mdr@titlebg, coltitle=mdr@titlefg, title={#1},
+}
+
+\newtcolorbox{mdrboxdeprecated}[1][]{
+  enhanced, breakable,
+  colback=mdr@bg, colframe=mdr@deprecated, coltext=mdr@text,
+  boxrule=0.5pt, leftrule=3pt, arc=2pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  fonttitle=\bfseries, colbacktitle=mdr@titlebg, coltitle=mdr@titlefg, title={#1},
+}
+
+\newtcolorbox{mdrboxrejected}[1][]{
+  enhanced, breakable,
+  colback=mdr@bg, colframe=mdr@rejected, coltext=mdr@text,
+  boxrule=0.5pt, leftrule=3pt, arc=2pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  fonttitle=\bfseries, colbacktitle=mdr@titlebg, coltitle=mdr@titlefg, title={#1},
+}
+
+% Compact box variants (no title bar)
+\newtcolorbox{mdrboxcompact}[1][]{
+  enhanced, breakable,
+  colback=mdr@bg, colframe=mdr@border, coltext=mdr@text,
+  boxrule=0.4pt, leftrule=2.5pt, arc=1pt,
+  left=5pt, right=5pt, top=3pt, bottom=3pt, boxsep=1pt,
+}
+
+\newtcolorbox{mdrboxcompactproposed}[1][]{
+  enhanced, breakable,
+  colback=mdr@bg, colframe=mdr@proposed, coltext=mdr@text,
+  boxrule=0.4pt, leftrule=2.5pt, arc=1pt,
+  left=5pt, right=5pt, top=3pt, bottom=3pt, boxsep=1pt,
+}
+
+\newtcolorbox{mdrboxcompactaccepted}[1][]{
+  enhanced, breakable,
+  colback=mdr@bg, colframe=mdr@accepted, coltext=mdr@text,
+  boxrule=0.4pt, leftrule=2.5pt, arc=1pt,
+  left=5pt, right=5pt, top=3pt, bottom=3pt, boxsep=1pt,
+}
+
+\newtcolorbox{mdrboxcompactsuperseded}[1][]{
+  enhanced, breakable,
+  colback=mdr@bg, colframe=mdr@superseded, coltext=mdr@text,
+  boxrule=0.4pt, leftrule=2.5pt, arc=1pt,
+  left=5pt, right=5pt, top=3pt, bottom=3pt, boxsep=1pt,
+}
+
+\newtcolorbox{mdrboxcompactdeprecated}[1][]{
+  enhanced, breakable,
+  colback=mdr@bg, colframe=mdr@deprecated, coltext=mdr@text,
+  boxrule=0.4pt, leftrule=2.5pt, arc=1pt,
+  left=5pt, right=5pt, top=3pt, bottom=3pt, boxsep=1pt,
+}
+
+\newtcolorbox{mdrboxcompactrejected}[1][]{
+  enhanced, breakable,
+  colback=mdr@bg, colframe=mdr@rejected, coltext=mdr@text,
+  boxrule=0.4pt, leftrule=2.5pt, arc=1pt,
+  left=5pt, right=5pt, top=3pt, bottom=3pt, boxsep=1pt,
+}
+
+\newenvironment{mdrlist}{\begin{itemize}}{\end{itemize}}
+
+\newcommand{\mdrid}[1]{\texttt{\small #1}}
+\newcommand{\mdrstatus}[1]{\textsc{\footnotesize #1}}
+\newcommand{\mdrimpact}[1]{\textit{\footnotesize #1}}
