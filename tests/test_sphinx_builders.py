@@ -147,7 +147,7 @@ def test_sphinx_latex_and_doxtr_theme_core_integration(
 ) -> None:
     _, outdir_light = build_sphinx(
         {"index.rst": _sample_rst()},
-        extensions=["doxtr_theme_core", "doxtr_pdf_theme_core", "doxtr_mdr"],
+        extensions=["doxtr_theme_core", "doxtr_pdf_layout_core", "doxtr_mdr"],
         conf_extra=(
             "doxtr_semantic_palette = {'primary': '#1E3A8A'}\nmdr_doxtr_integration = 'auto'\n"
         ),
@@ -167,7 +167,7 @@ def test_sphinx_latex_and_doxtr_theme_core_integration(
 
     _, outdir_dark = build_sphinx(
         {"index.rst": _sample_rst()},
-        extensions=["doxtr_theme_core", "doxtr_pdf_theme_core", "doxtr_mdr"],
+        extensions=["doxtr_theme_core", "doxtr_pdf_layout_core", "doxtr_mdr"],
         conf_extra="doxtr_dark_mode = True\n",
         builder="latex",
         name="latex_dark",

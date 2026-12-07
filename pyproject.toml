@@ -107,7 +107,7 @@ module = [
     "tomli",
     "doxtr_xlink.*",
     "doxtr_theme_core.*",
-    "doxtr_pdf_theme_core.*",
+    "doxtr_pdf_layout_core.*",
     "sphinxcontrib.confluencebuilder.*",
 ]
 ignore_missing_imports = true

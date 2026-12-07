@@ -1,4 +1,4 @@
-"""Optional integration with doxtr-theme-core and doxtr-pdf-theme-core."""
+"""Optional integration with doxtr-theme-core and doxtr-pdf-layout-core."""
 
 from __future__ import annotations
 
@@ -36,10 +36,10 @@ MDR_COLOR_EXPRESSIONS: dict[str, str] = {
 def detect_doxtr_features(app: Sphinx) -> dict[str, bool]:
     """Detect available doxtr theme extensions without hard dependencies."""
     return {
-        "pdf_backend": "doxtr_pdf_theme_core" in app.extensions,
+        "pdf_backend": "doxtr_pdf_layout_core" in app.extensions,
         "theme_core": (
             "doxtr_theme_core" in app.extensions
-            or "doxtr_pdf_theme_core" in app.extensions
+            or "doxtr_pdf_layout_core" in app.extensions
             or getattr(app.config, "doxtr_dark_mode_strategy_resolved", None) is not None
         ),
         "theme_config": hasattr(app.config, "doxtr_theme_defaults"),
@@ -53,8 +53,8 @@ def _core_light_palette_defaults() -> (
         from doxtr_theme_core import DOXTR_SEMANTIC_PALETTE, deep_update
     except ImportError:
         try:
-            from doxtr_pdf_theme_core.core_config import DOXTR_SEMANTIC_PALETTE
-            from doxtr_pdf_theme_core.utils import deep_update
+            from doxtr_pdf_layout_core.core_config import DOXTR_SEMANTIC_PALETTE
+            from doxtr_pdf_layout_core.utils import deep_update
         except ImportError:
             return None
     return copy.deepcopy(DOXTR_SEMANTIC_PALETTE), deep_update
@@ -206,7 +206,7 @@ def build_mdr_color_preamble(resolved: dict[str, str]) -> str:
 
 
 def apply_doxtr_semantic_colors(app: Sphinx) -> None:
-    """Inject ``\\definecolor{mdr@*}`` overrides when ``doxtr-pdf-theme-core`` is active."""
+    """Inject ``\\definecolor{mdr@*}`` overrides when ``doxtr-pdf-layout-core`` is active."""
     from doxtr_mdr.config import get_config
 
     if get_config(app, "doxtr_integration") == MdrIntegration.DISABLED.value:
@@ -234,7 +234,7 @@ def apply_doxtr_semantic_colors(app: Sphinx) -> None:
 def get_landscape_min_columns(config_or_app: Any) -> int:
     default_min = 4
     try:
-        from doxtr_pdf_theme_core.ast_processors.landscape import DEFAULT_MIN_COLUMNS
+        from doxtr_pdf_layout_core.ast_processors.landscape import DEFAULT_MIN_COLUMNS
 
         default_min = int(DEFAULT_MIN_COLUMNS)
     except ImportError:

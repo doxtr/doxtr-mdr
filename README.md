@@ -6,7 +6,7 @@
 
 - **Fast Micro-Decision Capture**: Capture lightweight decisions with ID, title, status, impact, date, scope, deciders, tags, rationale, context, alternatives, consequences, supersession links, and revisit dates.
 - **Bidirectional RST <-> JSON Sync**: Author decisions inline with `.. mdr::` directives in Sphinx reStructuredText or via CLI/TUI/Web UI backed by `.mdr/decisions.json`, merged cleanly with 3-way field-level sync.
-- **Rich Views & Multi-Format Sphinx Output**: Render decisions as tables, cards, lists, or summaries across **HTML** (interactive search, filter, sort, table/card toggle), **LaTeX/PDF** (`tcolorbox` cards & `longtable` with `doxtr-theme-core` / `doxtr-pdf-theme-core` light/dark support), **EPUB**, **Confluence**, and **Markdown**.
+- **Rich Views & Multi-Format Sphinx Output**: Render decisions as tables, cards, lists, or summaries across **HTML** (interactive search, filter, sort, table/card toggle), **LaTeX/PDF** (`tcolorbox` cards & `longtable` with `doxtr-theme-core` / `doxtr-pdf-layout-core` light/dark support), **EPUB**, **Confluence**, and **Markdown**.
 - **Exporters**: Export filtered and sorted decisions to **CSV**, **Markdown** (`table`, `cards`, `adr`), **JSON**, and standalone self-contained **HTML**.
 - **CLI, TUI, and Web UI**:
   - `mdr` CLI built with Click & Rich

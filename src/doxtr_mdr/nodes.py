@@ -923,7 +923,7 @@ def visit_mdr_list_node_latex(self: Any, node: mdr_list_node) -> None:
     lines.append(r"\end{longtable}")
     table_tex = "\n".join(lines) + "\n"
 
-    if cfg is not None and "doxtr_pdf_theme_core" in getattr(cfg, "extensions", ()):
+    if cfg is not None and "doxtr_pdf_layout_core" in getattr(cfg, "extensions", ()):
         min_cols = get_landscape_min_columns(cfg)
         if len(cols) >= min_cols:
             table_tex = wrap_longtable_in_landscape(table_tex, len(cols))
