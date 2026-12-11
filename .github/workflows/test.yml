@@ -8,7 +8,7 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.USE_SELF_HOSTED == 'true' && 'self-hosted-amd64' || 'ubuntu-latest' }}
     strategy:
       matrix:
         python-version: ["3.10", "3.11", "3.12"]
@@ -30,7 +30,7 @@ jobs:
       - name: Install package with all extras and integration test deps
         run: |
           pip install -e ".[all]"
-          pip install sphinxcontrib-confluencebuilder "doxtr-pdf-layout-core>=0.1.0" "doxtr-theme-core>=0.6.0"
+          pip install sphinxcontrib-confluencebuilder "doxtr-pdf-layout-core>=0.2.0" "doxtr-theme-core>=0.9.0" "doxtr-html-layout-core>=0.4.0"
 
       - name: Verify optional dependencies are present
         run: python -c "import textual, doxtr_mdr; print('doxtr_mdr', doxtr_mdr.__version__)"

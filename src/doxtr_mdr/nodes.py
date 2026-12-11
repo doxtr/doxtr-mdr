@@ -547,20 +547,41 @@ def depart_mdr_list_node_html(self: Any, node: mdr_list_node) -> None:
     pass
 
 
-def _render_summary_svg(groups: list[Any], group_by: str, chart_type: str) -> str:
+def _render_summary_svg(
+    groups: list[Any],
+    group_by: str,
+    chart_type: str,
+    *,
+    theme_ctx: Any = None,
+) -> str:
     """Render an accessible zero-dependency inline SVG bar or pie chart."""
     if not groups:
         return ""
 
     palette = ["#0a58ca", "#157347", "#b45309", "#c82333", "#6f42c1", "#59636e", "#0dcaf0"]
+    adapt_fn = None
+    if theme_ctx is not None:
+        try:
+            from doxtr_theme_core import adapt_series_colors
+
+            adapt_fn = adapt_series_colors
+        except ImportError:
+            adapt_fn = None
 
     def _color_for(key: str, idx: int) -> str:
         low = key.lower()
         if group_by == "status" and low in STATUS_COLORS:
-            return STATUS_COLORS[low]
-        if group_by == "impact" and low in IMPACT_COLORS:
-            return IMPACT_COLORS[low]
-        return palette[idx % len(palette)]
+            base = STATUS_COLORS[low]
+        elif group_by == "impact" and low in IMPACT_COLORS:
+            base = IMPACT_COLORS[low]
+        else:
+            base = palette[idx % len(palette)]
+        if adapt_fn is not None and theme_ctx is not None:
+            try:
+                return str(adapt_fn([base], theme_ctx, min_contrast=3.0)[0])
+            except Exception:
+                return base
+        return base
 
     if chart_type == "pie":
         total = sum(g.count for g in groups) or 1
@@ -625,6 +646,25 @@ def visit_mdr_summary_node_html(self: Any, node: mdr_summary_node) -> None:
     show_chart = bool(node.get("show_chart", False))
     chart_type = str(node.get("chart_type") or "bar")
 
+    builder = getattr(self, "builder", None)
+    cfg = getattr(builder, "config", None) if builder is not None else None
+    dual = False
+    light_ctx = dark_ctx = active_ctx = None
+    try:
+        from doxtr_theme_core import (
+            resolve_active_image_theme_context,
+            resolve_image_theme_contexts,
+            should_emit_dual_theme_images,
+        )
+
+        if cfg is not None and builder is not None and should_emit_dual_theme_images(builder, cfg):
+            dual = True
+            light_ctx, dark_ctx = resolve_image_theme_contexts(cfg)
+        elif cfg is not None:
+            active_ctx = resolve_active_image_theme_context(cfg)
+    except ImportError:
+        pass
+
     parts: list[str] = ['<div class="mdr-summary">']
     for gb in group_by_list:
         summary = summarize_decisions(filtered, group_by=gb)
@@ -636,9 +676,19 @@ def visit_mdr_summary_node_html(self: Any, node: mdr_summary_node) -> None:
                 f'<p class="mdr-revisit-alert"><strong>Revisit due:</strong> {summary.revisit_due_count}</p>'
             )
         if show_chart and summary.groups:
-            parts.append(
-                f'<div class="mdr-chart">{_render_summary_svg(summary.groups, gb, chart_type)}</div>'
-            )
+            if dual and light_ctx is not None and dark_ctx is not None:
+                svg_l = _render_summary_svg(summary.groups, gb, chart_type, theme_ctx=light_ctx)
+                svg_d = _render_summary_svg(summary.groups, gb, chart_type, theme_ctx=dark_ctx)
+                parts.append(
+                    f'<div class="mdr-chart">'
+                    f'<div class="doxtr-img-light">{svg_l}</div>'
+                    f'<div class="doxtr-img-dark">{svg_d}</div>'
+                    f"</div>"
+                )
+            else:
+                parts.append(
+                    f'<div class="mdr-chart">{_render_summary_svg(summary.groups, gb, chart_type, theme_ctx=active_ctx)}</div>'
+                )
         parts.append(
             '<table class="mdr-table mdr-summary-table docutils align-default"><thead><tr>'
         )

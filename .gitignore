@@ -1,6 +1,17 @@
-# Local doxtr-mdr machine state (keep .mdr/decisions.json tracked)
+# AI agent / local harness artifacts
+.pi/
+.pi-subagents/
+AGENTS.md
+master-repo/
+patches/
+
+# Local doxtr-mdr / doxtr-doto machine state (keep .mdr/decisions.json & .doto/tasks.json tracked)
 .mdr/config.json
 .mdr.toml
+.doto/config.json
+.doto/known_names.json
+.doto/inbox.rst
+.doto.toml
 
 # Python / Packaging
 __pycache__/

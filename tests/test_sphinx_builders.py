@@ -210,3 +210,40 @@ def test_sphinx_confluence_and_markdown_builders(
     assert "### [MDR-101] Adopt JSON store for decisions" in md_text
     assert "| ID | Title | Status |" in md_text
     assert "**Decisions by Status" in md_text
+
+
+def test_mdr_html_auto_dual_wcag_summary_charts(
+    build_sphinx: Callable[..., tuple[Sphinx, Path]],
+) -> None:
+    _, html_out = build_sphinx(
+        {"index.rst": _sample_rst()},
+        extensions=["doxtr_theme_core", "doxtr_html_layout_core", "doxtr_mdr"],
+        conf_extra=(
+            "html_theme = 'doxtr_core'\n"
+            "doxtr_color_scheme = 'auto'\n"
+            "doxtr_image_reference_bg = '#FFFFFF'\n"
+            "doxtr_image_reference_bg_dark = '#1A1B26'\n"
+        ),
+        builder="html",
+        name="mdr_dual_html",
+    )
+    html_text = (html_out / "index.html").read_text(encoding="utf-8")
+    assert 'class="doxtr-img-light"' in html_text
+    assert 'class="doxtr-img-dark"' in html_text
+    assert 'class="mdr-chart-svg"' in html_text
+
+    _, dark_out = build_sphinx(
+        {"index.rst": _sample_rst()},
+        extensions=["doxtr_theme_core", "doxtr_html_layout_core", "doxtr_mdr"],
+        conf_extra=(
+            "html_theme = 'doxtr_core'\n"
+            "doxtr_color_scheme = 'dark'\n"
+            "doxtr_image_reference_bg_dark = '#1A1B26'\n"
+        ),
+        builder="html",
+        name="mdr_dark_html",
+    )
+    dark_text = (dark_out / "index.html").read_text(encoding="utf-8")
+    assert 'class="doxtr-img-light"' not in dark_text
+    assert 'class="doxtr-img-dark"' not in dark_text
+    assert 'class="mdr-chart-svg"' in dark_text
